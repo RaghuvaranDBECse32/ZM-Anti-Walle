@@ -1,0 +1,6 @@
+{
+  "name": "ZMatrix Total Protection",
+  "description": "Premium security suite for comprehensive device defense, featuring AI scam detection, cloud privacy monitoring, and ultra-fast secure VPN.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

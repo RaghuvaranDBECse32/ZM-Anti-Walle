@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZMatrix Total Protection</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ── HSDA BASE ── */
+  :root {
+    --bg-0: #050a14;
+    --bg-1: #080d1a;
+    --bg-2: #0d1526;
+    --bg-3: #111d30;
+    --bg-4: #162138;
+    --text-1: #e8f0fc;
+    --text-2: #7a9ab5;
+    --border: #1a2a40;
+    --shadow: 4px 4px 0 0 #000;
+    /* BLUE theme (HSDA default) */
+    --accent: #00e5ff;
+    --accent-2: #42a5f5;
+    --accent-dark: #007a8a;
+    --accent-bg: #001217;
+  }
+
+  body.theme-red {
+    --accent: #ef4444;
+    --accent-2: #f87171;
+    --accent-dark: #991b1b;
+    --accent-bg: #140808;
+  }
+
+  /* ── RESET ── */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Open Sans', sans-serif;
+    background: var(--bg-1);
+    color: var(--text-1);
+    line-height: 1.5;
+  }
+
+  /* ── HEADER ── */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 40px;
+    background: var(--bg-0);
+    border-bottom: 2px solid var(--accent);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  /* Theme Switcher */
+  .theme-switcher {
+    display: flex;
+    border: 2px solid var(--border);
+    background: var(--bg-2);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .theme-btn {
+    padding: 8px 20px;
+    font-size: 11px;
+    font-weight: 800;
+    font-family: 'Open Sans', sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--text-2);
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .theme-btn.red { border-right: 2px solid var(--border); }
+  .theme-btn.red.active  { background: #ef4444; color: #fff; }
+  .theme-btn.blue.active { background: #00e5ff; color: #000; }
+
+  /* Buttons */
+  .btn-accent {
+    background: var(--accent);
+    color: #000;
+    padding: 10px 28px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    display: inline-block;
+    box-shadow: var(--shadow);
+    transition: background 0.15s;
+  }
+  .btn-accent:hover { background: var(--accent-2); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--accent);
+    padding: 10px 28px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: 2px solid var(--accent);
+    display: inline-block;
+    box-shadow: var(--shadow);
+    transition: background 0.15s, color 0.15s;
+  }
+  .btn-outline:hover { background: var(--accent); color: #000; }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1200px; margin: 0 auto; padding: 60px 20px; }
+
+  .accent-line {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .accent-line::before, .accent-line::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .accent-line span {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* ── HERO ── */
+  .hero { display: flex; gap: 50px; align-items: center; margin-bottom: 80px; flex-wrap: wrap; }
+
+  .hero-img {
+    flex: 1;
+    min-width: 300px;
+    border: 2px solid var(--accent);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    background: var(--bg-2);
+  }
+  .hero-img img { width: 100%; display: block; }
+
+  .hero-content { flex: 1; min-width: 300px; }
+
+  .hero-content h1 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 14px;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+  }
+  .hero-content h1 span { color: var(--accent); }
+
+  .hero-content > p {
+    font-size: 14px;
+    margin-bottom: 28px;
+    color: var(--text-2);
+    line-height: 1.7;
+  }
+
+  .pricing-select {
+    width: 100%;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    background: var(--bg-2);
+    color: var(--text-1);
+    border: 2px solid var(--border);
+    font-size: 13px;
+    font-weight: 700;
+    font-family: 'Open Sans', sans-serif;
+    outline: none;
+    appearance: none;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    letter-spacing: 0.5px;
+  }
+  .pricing-select:focus { border-color: var(--accent); }
+
+  .pricing-box { display: flex; gap: 14px; margin-bottom: 28px; }
+
+  .price-col {
+    flex: 1;
+    cursor: pointer;
+    background: var(--bg-2);
+    border: 2px solid var(--border);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.15s;
+  }
+  .price-col:hover { border-color: var(--accent); }
+  .price-col input[type="radio"] { margin-right: 8px; accent-color: var(--accent); }
+
+  .price-label {
+    font-weight: 700;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    color: var(--text-2);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+
+  .price {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    color: var(--text-1);
+  }
+  .price sup { font-size: 14px; font-weight: 400; }
+
+  .price-sub { font-size: 11px; color: var(--text-2); }
+  .save-text { color: var(--accent); font-weight: 700; font-size: 11px; letter-spacing: 0.5px; margin-bottom: 4px; }
+
+  .payment-icons {
+    display: flex;
+    gap: 10px;
+    margin-top: 28px;
+    border-top: 2px solid var(--border);
+    padding-top: 18px;
+  }
+  .payment-icons img {
+    height: 24px;
+    border: 1px solid var(--border);
+    padding: 2px 6px;
+    background: var(--bg-2);
+    filter: brightness(0.7) contrast(1.1);
+  }
+
+  .platforms {
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--text-2);
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .platforms div { display: flex; align-items: center; gap: 6px; }
+  .check { color: var(--accent); font-weight: 700; }
+
+  /* ── FEATURES ── */
+  .features-section { text-align: center; margin-bottom: 80px; }
+
+  .features-section h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 48px;
+    color: var(--text-2);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .features-section h2 span { color: var(--accent); }
+
+  .feature-grid { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+
+  .feature-item {
+    flex: 1;
+    min-width: 240px;
+    max-width: 320px;
+    background: var(--bg-2);
+    border: 2px solid var(--border);
+    border-top: 3px solid var(--accent);
+    padding: 28px 22px;
+    text-align: left;
+    box-shadow: var(--shadow);
+  }
+
+  .feature-icon {
+    font-size: 30px;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .feature-item h3 {
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-1);
+  }
+
+  .feature-item p { font-size: 13px; color: var(--text-2); line-height: 1.65; }
+
+  /* ── COMPARISON ── */
+  .comparison { margin-bottom: 80px; overflow-x: auto; }
+
+  .section-title {
+    text-align: center;
+    font-size: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 28px;
+    color: var(--text-1);
+  }
+  .section-title span { color: var(--accent); }
+
+  .tab-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 28px;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    border: 2px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .tab-btn {
+    padding: 10px 32px;
+    background: var(--bg-2);
+    color: var(--text-2);
+    border: none;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 11px;
+    font-family: 'Open Sans', sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: background 0.15s, color 0.15s;
+  }
+  .tab-btn:first-child { border-right: 2px solid var(--border); }
+  .tab-btn.active { background: var(--accent); color: #000; }
+
+  .table-wrapper {
+    display: flex;
+    gap: 0;
+    justify-content: center;
+    align-items: stretch;
+  }
+
+  .table-features {
+    flex: 1;
+    max-width: 280px;
+    background: var(--bg-2);
+    border: 2px solid var(--border);
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .table-features-title {
+    font-weight: 800;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .table-features ul { list-style: none; }
+
+  .table-features li {
+    padding: 10px 0;
+    font-size: 12px;
+    color: var(--text-2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .table-features li::before { content: "▸"; color: var(--accent); font-size: 11px; flex-shrink: 0; }
+
+  .new-badge {
+    font-size: 8px;
+    font-weight: 800;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 1px 5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .plan-card {
+    flex: 1;
+    max-width: 200px;
+    border: 2px solid var(--border);
+    border-left: none;
+    padding: 24px 16px;
+    text-align: center;
+    background: var(--bg-3);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    justify-content: space-between;
+  }
+
+  .plan-card.recommended {
+    border-color: var(--accent);
+    border-left: none;
+    background: var(--accent-bg);
+    box-shadow: var(--shadow);
+    z-index: 1;
+  }
+
+  .rec-badge {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: #000;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 3px 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .plan-name {
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: var(--text-1);
+  }
+
+  .plan-devices { font-size: 11px; color: var(--text-2); line-height: 1.6; }
+
+  .plan-price {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  /* ── BANNER ── */
+  .banner {
+    background: var(--bg-2);
+    border: 2px solid var(--border);
+    border-left: 4px solid var(--accent);
+    padding: 60px 40px;
+    text-align: center;
+    margin-bottom: 80px;
+    box-shadow: var(--shadow);
+  }
+
+  .banner h2 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+  }
+  .banner h2 span { color: var(--accent); }
+
+  .banner > p {
+    font-size: 14px;
+    color: var(--text-2);
+    max-width: 700px;
+    margin: 0 auto 50px;
+    line-height: 1.7;
+  }
+
+  /* ── FAQ ── */
+  .faq-section { max-width: 800px; margin: 0 auto 80px; }
+
+  .faq-section h2 {
+    text-align: center;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+  }
+
+  .faq-section > p {
+    text-align: center;
+    color: var(--text-2);
+    margin-bottom: 36px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+
+  .faq-item {
+    background: var(--bg-2);
+    border: 2px solid var(--border);
+    margin-bottom: 3px;
+    transition: border-color 0.15s;
+  }
+  .faq-item:hover { border-color: var(--accent); }
+
+  .faq-question {
+    padding: 18px 20px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-1);
+    letter-spacing: 0.3px;
+  }
+  .faq-question::after { content: "▸"; font-size: 13px; color: var(--accent); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg-0);
+    padding: 40px 20px;
+    border-top: 2px solid var(--accent);
+    font-size: 12px;
+    color: var(--text-2);
+  }
+
+  .footer-content { max-width: 1200px; margin: 0 auto; }
+
+  .footer-title {
+    font-weight: 800;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .footer-content ul { list-style: none; margin-bottom: 20px; }
+  .footer-content li {
+    margin-bottom: 10px;
+    padding-left: 12px;
+    border-left: 2px solid var(--border);
+  }
+
+  .footer-bottom {
+    margin-top: 40px;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    line-height: 2;
+    color: var(--text-2);
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="ZM-Lite_Logo.png" alt="ZMatrix" style="height: 30px;">
+      ZMatrix
+    </div>
+    <div class="header-right">
+      <div class="theme-switcher">
+        <button class="theme-btn red" onclick="setTheme('red')">Red</button>
+        <button class="theme-btn blue active" onclick="setTheme('blue')">Blue</button>
+      </div>
+      <a href="#" class="btn-accent">Buy Now</a>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-img">
+        <img src="template_1.png" alt="App Preview">
+      </div>
+      <div class="hero-content">
+        <div class="accent-line"><span>Total Protection</span></div>
+        <h1>ZMatrix® <span>Total</span> Protection</h1>
+        <p>All-in-one protection for your personal info and privacy, so you can enjoy life online. Includes two years of AI-powered Scam Detector, premium antivirus, identity monitoring, and Secure VPN.</p>
+
+        <select class="pricing-select">
+          <option>Basic — 1 Device</option>
+          <option>Standard — 3 Devices</option>
+          <option>Premium — 10 Devices</option>
+        </select>
+
+        <div class="pricing-box">
+          <label class="price-col">
+            <div class="price-label">
+              <input type="radio" name="term" checked> 2 Years
+            </div>
+            <div class="price">₹1,599<sup>*</sup></div>
+            <div class="save-text">▲ Save ₹1,400.00</div>
+            <div class="price-sub">≈ ₹66.62 / month</div>
+          </label>
+          <label class="price-col">
+            <div class="price-label">
+              <input type="radio" name="term"> 3 Years
+            </div>
+            <div class="price">₹2,399<sup>*</sup></div>
+            <div class="save-text">▲ Save ₹2,098.00</div>
+            <div class="price-sub">≈ ₹66.63 / month</div>
+          </label>
+        </div>
+
+        <p style="font-size: 11px; color: var(--text-2); margin-bottom: 16px; letter-spacing: 1px; text-transform: uppercase;">Introductory pricing — New customers only</p>
+        <a href="#" class="btn-accent" style="padding: 14px 36px; font-size: 13px;">Get Protection Now</a>
+
+        <div class="payment-icons">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" alt="Visa">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/MasterCard_Logo.svg" alt="Mastercard">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/American_Express_logo_%282018%29.svg" alt="Amex">
+        </div>
+
+        <div class="platforms">
+          <div><span class="check">✦</span> 30-day money back guarantee</div>
+          <div><span class="check">✦</span> Protect laptops, tablets, smartphones</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="features-section">
+      <div class="accent-line"><span>AI Defense System</span></div>
+      <h2>Scams move fast. <span>ZMatrix's Scam Detector moves faster.</span></h2>
+      <div class="feature-grid">
+        <div class="feature-item">
+          <span class="feature-icon">⚡</span>
+          <h3>Lightning-fast alerts</h3>
+          <p>Automatically spots and alerts you to scams before you click</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">💻</span>
+          <h3>Across all your devices</h3>
+          <p>Keeps you safer on any device, no matter how you connect</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🛡</span>
+          <h3>Fighting AI with AI</h3>
+          <p>Our Smart AI evolves every day to protect against the latest threats</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPARISON -->
+    <div class="comparison">
+      <div class="section-title">Choose your <span>plan</span></div>
+      <div class="tab-buttons">
+        <button class="tab-btn active" onclick="switchTab(this)">2 Years</button>
+        <button class="tab-btn" onclick="switchTab(this)">3 Years</button>
+      </div>
+
+      <div class="table-wrapper">
+        <div class="table-features">
+          <div class="table-features-title">All products include</div>
+          <ul>
+            <li><span class="new-badge">New</span> Scam Detector</li>
+            <li>Award-winning antivirus</li>
+            <li>Firewall</li>
+            <li>Password manager</li>
+            <li>File shredder</li>
+            <li>Identity monitoring</li>
+            <li>Online security experts</li>
+            <li>Web protection</li>
+            <li>Protection score</li>
+          </ul>
+        </div>
+
+        <div class="plan-card">
+          <div class="plan-name">Standard</div>
+          <div class="plan-devices">3 Devices<br>2yr Subscription</div>
+          <div class="plan-price">₹2,399*</div>
+          <a href="#" class="btn-outline" style="width:100%; text-align:center;">Buy Now</a>
+        </div>
+
+        <div class="plan-card recommended">
+          <div class="rec-badge">Best Coverage</div>
+          <div class="plan-name">Essential</div>
+          <div class="plan-devices">5 Devices<br>2yr Subscription</div>
+          <div class="plan-price">₹2,799*</div>
+          <a href="#" class="btn-accent" style="width:100%; text-align:center;">Buy Now</a>
+        </div>
+
+        <div class="plan-card">
+          <div class="plan-name">Premium</div>
+          <div class="plan-devices">10 Devices<br>2yr Subscription</div>
+          <div class="plan-price">₹3,399*</div>
+          <a href="#" class="btn-outline" style="width:100%; text-align:center;">Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- BANNER -->
+    <div class="banner">
+      <div class="accent-line"><span>Our Guarantee</span></div>
+      <h2>All the <span>confidence</span> you need</h2>
+      <p>You do you and we'll protect the rest with our purchase and protection guarantees. And if you have any questions, our security experts are available to help.</p>
+
+      <div class="feature-grid">
+        <div class="feature-item">
+          <span class="feature-icon" style="font-size:26px; font-weight:800; line-height:1;">100%</span>
+          <h3>Virus Protection Pledge</h3>
+          <p>We pledge to remove viruses on your devices or give you your money back, 100% guaranteed.</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">📅</span>
+          <h3>30-Day Money Back</h3>
+          <p>If you're not completely satisfied, we'll give you a prompt and courteous refund.</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🎧</span>
+          <h3>Security Experts & Support</h3>
+          <p>Get assistance and peace of mind from our dedicated security team and support knowledgebase.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq-section">
+      <div class="accent-line"><span>FAQ</span></div>
+      <h2>Frequently Asked Questions</h2>
+      <p>These answers might help.</p>
+
+      <div class="faq-item"><div class="faq-question">What does ZMatrix Total Protection cover?</div></div>
+      <div class="faq-item"><div class="faq-question">How do I use ZMatrix Total Protection?</div></div>
+      <div class="faq-item"><div class="faq-question">Does ZMatrix Total Protection remove viruses?</div></div>
+      <div class="faq-item"><div class="faq-question">How many devices can I use with ZMatrix Total Protection?</div></div>
+      <div class="faq-item"><div class="faq-question">Do I need to renew my ZMatrix subscription?</div></div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-title">Important terms & offer details</div>
+      <ul>
+        <li>+ Subscription, Pricing, and automatic renewal terms</li>
+        <li>+ Free benefits with Auto-Renewal</li>
+        <li>+ Additional terms specific to Identity Monitoring service</li>
+      </ul>
+      <div class="footer-bottom">
+        ZMatrix, ZMatrix Total Protection are trademarks or registered trademarks of Halonex Labs. in the United States and other countries.<br>
+        Other brands and names may be claimed as the property of others.<br><br>
+        © 2026 Halonex Labs. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function setTheme(theme) {
+      const redBtn  = document.querySelector('.theme-btn.red');
+      const blueBtn = document.querySelector('.theme-btn.blue');
+      if (theme === 'red') {
+        document.body.classList.add('theme-red');
+        redBtn.classList.add('active');
+        blueBtn.classList.remove('active');
+      } else {
+        document.body.classList.remove('theme-red');
+        blueBtn.classList.add('active');
+        redBtn.classList.remove('active');
+      }
+    }
+
+    function switchTab(btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>

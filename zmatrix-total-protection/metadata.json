@@ -1,0 +1,6 @@
+{
+  "name": "ZMatrix Total Protection",
+  "description": "HSDA Standard geometric dark theme cybersecurity landing page with multi-color theme switcher",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

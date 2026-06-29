@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZMatrix UI Theme Collection — Halonex Labs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg0: #050a14;
+      --bg1: #080d1a;
+      --bg2: #0d1526;
+      --bg3: #111d30;
+      --border: #1a2542;
+      --text: #e2e8f0;
+      --text-dim: #64748b;
+      --accent: #00e5ff;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg0);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* --- Hard flat shadow (HSDA) --- */
+    .shadow-flat      { box-shadow: 4px 4px 0 0 #000; }
+    .shadow-flat-sm   { box-shadow: 2px 2px 0 0 #000; }
+    .shadow-flat-lg   { box-shadow: 6px 6px 0 0 #000; }
+
+    /* --- Card hover --- */
+    .theme-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 4px 4px 0 0 #000;
+    }
+    .theme-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 8px 8px 0 0 #000;
+    }
+
+    /* --- Mini UI Previews --- */
+    .mini-preview {
+      width: 100%;
+      height: 170px;
+      border-radius: 8px 8px 0 0;
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .chrome-dots { display: flex; gap: 4px; align-items: center; }
+    .chrome-dot  { width: 8px; height: 8px; border-radius: 50%; }
+
+    /* --- Filter buttons --- */
+    .filter-btn {
+      cursor: pointer;
+      transition: all 0.18s;
+      border: 2px solid transparent;
+      letter-spacing: 0.06em;
+    }
+    .filter-btn:hover { opacity: 0.85; }
+    .filter-btn.active { border-color: currentColor; }
+
+    /* --- Fade-in animation --- */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.5s ease both; }
+    .fade-up-d1 { animation-delay: 0.05s; }
+    .fade-up-d2 { animation-delay: 0.10s; }
+    .fade-up-d3 { animation-delay: 0.15s; }
+    .fade-up-d4 { animation-delay: 0.20s; }
+    .fade-up-d5 { animation-delay: 0.25s; }
+    .fade-up-d6 { animation-delay: 0.30s; }
+    .fade-up-d7 { animation-delay: 0.35s; }
+    .fade-up-d8 { animation-delay: 0.40s; }
+
+    /* --- Pulse dot --- */
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+    .dot-pulse { animation: pulse 2s ease-in-out infinite; }
+
+    /* --- Scan line (for HSDA cards) --- */
+    @keyframes scanline {
+      0%   { transform: translateY(-100%); }
+      100% { transform: translateY(100%); }
+    }
+    .scanline::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(0,229,255,0.4), transparent);
+      animation: scanline 2.4s linear infinite;
+    }
+
+    /* --- Radar spin --- */
+    @keyframes radar-spin { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+    .radar-spin { animation: radar-spin 6s linear infinite; }
+    .radar-spin-slow { animation: radar-spin 10s linear infinite; }
+    .radar-spin-rev  { animation: radar-spin 8s linear infinite reverse; }
+
+    /* --- Hero gradient text --- */
+    .gradient-text {
+      background: linear-gradient(135deg, #00e5ff 0%, #3b82f6 50%, #f97316 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Responsive grid */
+    .themes-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 640px)  { .themes-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .themes-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1400px) { .themes-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    /* Hidden card */
+    .theme-card-wrapper { display: flex; flex-direction: column; }
+    .theme-card-wrapper.hidden-card { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════
+       STICKY HEADER
+  ═══════════════════════════════════════════════════════ -->
+  <header style="background:rgba(5,10,20,0.92); border-bottom: 2px solid #1a2542; backdrop-filter: blur(12px);" class="sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+      <!-- Logo -->
+      <div class="flex items-center gap-3">
+        <div style="background:#0d1526; border:2px solid #00e5ff; box-shadow: 2px 2px 0 0 #000;" class="w-9 h-9 flex items-center justify-center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2.5" stroke-linecap="square">
+            <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="mono text-xs font-bold tracking-widest uppercase" style="color:#00e5ff;">ZMATRIX</div>
+          <div class="mono text-[9px] font-bold tracking-widest uppercase" style="color:#475569;">THEME COLLECTION</div>
+        </div>
+      </div>
+
+      <!-- Nav -->
+      <nav class="hidden md:flex items-center gap-8 text-xs font-bold tracking-widest uppercase" style="color:#64748b;">
+        <a href="#overview" class="hover:text-white transition-colors">Overview</a>
+        <a href="#themes"   class="hover:text-white transition-colors">All Themes</a>
+        <a href="#footer"   class="hover:text-white transition-colors">Halonex Labs</a>
+      </nav>
+
+      <!-- Badge -->
+      <div style="background:#0d1526; border:2px solid #1a2542; box-shadow:2px 2px 0 0 #000;" class="px-3 py-1 flex items-center gap-2">
+        <span class="dot-pulse w-2 h-2 rounded-full" style="background:#00e5ff;"></span>
+        <span class="mono text-[10px] font-bold tracking-widest uppercase" style="color:#00e5ff;">8 THEMES</span>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       HERO SECTION
+  ═══════════════════════════════════════════════════════ -->
+  <section id="overview" class="relative overflow-hidden py-20 px-4 text-center" style="border-bottom: 2px solid #1a2542;">
+
+    <!-- Background grid -->
+    <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,0.04) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;"></div>
+    <!-- Glow orbs -->
+    <div style="position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(0,229,255,0.06) 0%,transparent 70%);pointer-events:none;"></div>
+
+    <div class="relative max-w-4xl mx-auto">
+      <div class="mono text-xs font-bold tracking-widest uppercase mb-4" style="color:#00e5ff;">
+        — HALONEX LABS DESIGN SYSTEM —
+      </div>
+
+      <h1 class="text-5xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-none mb-6">
+        <span class="gradient-text">ZMatrix</span><br>
+        <span style="color:#e2e8f0;">UI Theme Collection</span>
+      </h1>
+
+      <p class="text-sm sm:text-base leading-relaxed max-w-2xl mx-auto mb-10" style="color:#94a3b8;">
+        Eight complete antivirus product page designs for ZMatrix by Halonex Labs — spanning HSDA dark-flat, professional component-based, and modern interactive dashboard styles. Each theme is a fully functional React + Tailwind app.
+      </p>
+
+      <!-- Stats strip -->
+      <div class="flex flex-wrap justify-center gap-4">
+        <div style="background:#0d1526; border:2px solid #1a2542; box-shadow:4px 4px 0 0 #000;" class="px-5 py-3 text-center">
+          <div class="text-2xl font-black" style="color:#00e5ff;">08</div>
+          <div class="mono text-[9px] font-bold tracking-widest uppercase mt-1" style="color:#64748b;">THEME BUILDS</div>
+        </div>
+        <div style="background:#0d1526; border:2px solid #1a2542; box-shadow:4px 4px 0 0 #000;" class="px-5 py-3 text-center">
+          <div class="text-2xl font-black" style="color:#f97316;">14+</div>
+          <div class="mono text-[9px] font-bold tracking-widest uppercase mt-1" style="color:#64748b;">ACCENT COLORS</div>
+        </div>
+        <div style="background:#0d1526; border:2px solid #1a2542; box-shadow:4px 4px 0 0 #000;" class="px-5 py-3 text-center">
+          <div class="text-2xl font-black" style="color:#a855f7;">3</div>
+          <div class="mono text-[9px] font-bold tracking-widest uppercase mt-1" style="color:#64748b;">DESIGN STYLES</div>
+        </div>
+        <div style="background:#0d1526; border:2px solid #1a2542; box-shadow:4px 4px 0 0 #000;" class="px-5 py-3 text-center">
+          <div class="text-2xl font-black" style="color:#22c55e;">7/8</div>
+          <div class="mono text-[9px] font-bold tracking-widest uppercase mt-1" style="color:#64748b;">LIGHT + DARK</div>
+        </div>
+        <div style="background:#0d1526; border:2px solid #1a2542; box-shadow:4px 4px 0 0 #000;" class="px-5 py-3 text-center">
+          <div class="text-2xl font-black" style="color:#3b82f6;">React</div>
+          <div class="mono text-[9px] font-bold tracking-widest uppercase mt-1" style="color:#64748b;">+ TAILWIND CSS</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       FILTER BAR
+  ═══════════════════════════════════════════════════════ -->
+  <div class="sticky top-14 z-40 py-4 px-4 sm:px-6 lg:px-8" style="background:rgba(5,10,20,0.95); border-bottom:2px solid #1a2542; backdrop-filter:blur(8px);">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center gap-3">
+      <span class="mono text-[10px] font-bold tracking-widest uppercase mr-2" style="color:#475569;">FILTER:</span>
+      <button onclick="filterThemes('all')"          id="btn-all"          class="filter-btn active mono text-[10px] font-bold tracking-widest uppercase px-4 py-2"  style="background:#0d1526; color:#00e5ff; border-color:#00e5ff; box-shadow:2px 2px 0 0 #000;">ALL THEMES</button>
+      <button onclick="filterThemes('hsda')"         id="btn-hsda"         class="filter-btn mono text-[10px] font-bold tracking-widest uppercase px-4 py-2"          style="background:#0d1526; color:#00e5ff; box-shadow:2px 2px 0 0 #000;">HSDA STYLE</button>
+      <button onclick="filterThemes('professional')" id="btn-professional" class="filter-btn mono text-[10px] font-bold tracking-widest uppercase px-4 py-2"          style="background:#0d1526; color:#3b82f6; box-shadow:2px 2px 0 0 #000;">PROFESSIONAL</button>
+      <button onclick="filterThemes('modern')"       id="btn-modern"       class="filter-btn mono text-[10px] font-bold tracking-widest uppercase px-4 py-2"          style="background:#0d1526; color:#f97316; box-shadow:2px 2px 0 0 #000;">MODERN DASHBOARD</button>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       THEMES GRID
+  ═══════════════════════════════════════════════════════ -->
+  <section id="themes" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="themes-grid" id="themes-grid">
+
+
+      <!-- ───────────────────────────────────────────────────
+           CARD 01 — HSDA Classic
+      ─────────────────────────────────────────────────── -->
+      <div class="theme-card-wrapper fade-up fade-up-d1" data-category="hsda">
+        <div class="theme-card flex flex-col h-full" style="background:#0d1526; border:2px solid #1a2542;">
+
+          <!-- Mini Preview -->
+          <div class="mini-preview scanline" style="background:#050a14;">
+            <!-- Window chrome -->
+            <div class="flex items-center gap-2 px-3 py-2" style="background:#080d1a; border-bottom:1px solid #0d1526;">
+              <div class="chrome-dots">
+                <div class="chrome-dot" style="background:#ef4444;"></div>
+                <div class="chrome-dot" style="background:#f97316;"></div>
+                <div class="chrome-dot" style="background:#22c55e;"></div>
+              </div>
+              <div class="flex-1 mx-2 h-3 rounded-sm" style="background:#0d1526; max-width:120px;"></div>
+              <div class="w-12 h-3 rounded-sm" style="background:#0d1526;"></div>
+            </div>
+            <!-- Header bar -->
+            <div class="flex items-center justify-between px-3 py-2" style="background:#080d1a; border-bottom:1px solid #111d30;">
+              <div class="flex items-center gap-1.5">
+                <div class="w-4 h-4" style="background:#00e5ff;"></div>
+                <div class="w-14 h-2.5" style="background:#00e5ff;"></div>
+              </div>
+              <div class="flex gap-2">
+                <div class="w-8 h-2" style="background:#1a2542;"></div>
+                <div class="w-8 h-2" style="background:#1a2542;"></div>
+                <!-- Color switcher dots -->
+                <div class="w-3 h-3 rounded-full" style="background:#00e5ff;"></div>
+                <div class="w-3 h-3 rounded-full" style="background:#ef4444;"></div>
+                <div class="w-3 h-3 rounded-full" style="background:#f97316;"></div>
+                <div class="w-3 h-3 rounded-full" style="background:#22c55e;"></div>
+              </div>
+            </div>
+            <!-- Hero -->
+            <div class="flex gap-2 px-3 py-2">
+              <div class="flex-1">
+                <div class="w-full h-2.5 mb-1.5" style="background:#00e5ff;"></div>
+                <div class="w-3/4 h-1.5 mb-1" style="background:#1a2542;"></div>
+                <div class="w-2/3 h-1.5 mb-3" style="background:#1a2542;"></div>
+                <div class="w-20 h-5" style="background:#00e5ff; box-shadow: 2px 2px 0 #000;"></div>
+              </div>
+              <div class="w-1/3" style="background:#0d1526; border:2px solid #00e5ff; box-shadow:2px 2px 0 #000; padding:6px;">
+                <div class="w-full h-2 mb-1.5" style="background:#1a2542;"></div>
+                <div class="text-[8px] font-black" style="color:#00e5ff;">₹999</div>
+                <div class="w-full mt-1.5 h-4" style="background:#00e5ff;"></div>
+              </div>
+            </div>
+            <!-- Feature cards -->
+            <div class="flex gap-1.5 px-3">
+              <div class="flex-1 h-8" style="background:#0d1526; border:1px solid #1a2542; box-shadow:2px 2px 0 #000;"></div>
+              <div class="flex-1 h-8" style="background:#0d1526; border:1px solid #1a2542; box-shadow:2px 2px 0 #000;"></div>
+              <div class="flex-1 h-8" style="background:#0d1526; border:1px solid #1a2542; box-shadow:2px 2px 0 #000;"></div>
+              <div class="flex-1 h-8" style="background:#0d1526; border:1px solid #1a2542; box-shadow:2px 2px 0 #000;"></div>
+            </div>
+            <!-- Accent bar at bottom -->
+            <div class="absolute bottom-0 left-0 right-0 h-1" style="background: linear-gradient(90deg,#00e5ff,#22c55e,#f97316,#ef4444);"></div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="flex flex-col flex-1 p-5 gap-4">
+            <!-- Header row -->
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="mono text-[9px] font-bold tracking-widest uppercase mb-1" style="color:#475569;">THEME 01</div>
+                <h2 class="text-xl font-black tracking-tight" style="color:#e2e8f0;">HSDA Classic</h2>
+                <div class="text-xs font-medium mt-0.5" style="color:#64748b;">Halonex Signature Digital Art</div>
+              </div>
+              <div class="mono text-[8px] font-black tracking-widest uppercase px-2 py-1 shadow-flat-sm" style="background:#00e5ff; color:#000;">HSDA STD</div>
+            </div>
+
+            <!-- Description -->
+            <p class="text-xs leading-relaxed" style="color:#94a3b8;">
+              The foundational HSDA Standard build. Hard flat box-shadows, strict uppercase typography, and a laboratory shutter gate overlay animation on accent switch.
+            </p>
+
+            <!-- Color swatches -->
+            <div class="flex items-center gap-2">
+              <span class="mono text-[9px] font-bold tracking-widest uppercase" style="color:#475569;">COLORS:</span>
+              <div class="flex gap-1.5">
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#00e5ff;" title="Cyan"></div>
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#ef4444;" title="Red"></div>
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#f97316;" title="Orange"></div>
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#22c55e;" title="Green"></div>
+              </div>
+              <span class="mono text-[9px] font-bold" style="color:#00e5ff;">×4</span>
+            </div>
+
+            <!-- Features -->
+            <ul class="space-y-1.5">
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#00e5ff;">▸</span> Laboratory Shutter Gate Animation</li>
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#00e5ff;">▸</span> Diagnostic Scanner + Progress Bar</li>
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#00e5ff;">▸</span> Flat Box-Shadow HSDA Design System</li>
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#00e5ff;">▸</span> Comparison Table + Checkout Modal</li>
+            </ul>
+
+            <!-- Spacer -->
+            <div class="flex-1"></div>
+
+            <!-- Stats footer -->
+            <div class="flex items-center justify-between pt-3" style="border-top:2px solid #1a2542;">
+              <div class="text-center">
+                <div class="mono text-xs font-black" style="color:#e2e8f0;">6</div>
+                <div class="mono text-[8px] font-bold tracking-widest uppercase" style="color:#475569;">SECTIONS</div>
+              </div>
+              <div class="text-center">
+                <div class="mono text-xs font-black" style="color:#e2e8f0;">Dark</div>
+                <div class="mono text-[8px] font-bold tracking-widest uppercase" style="color:#475569;">MODE</div>
+              </div>
+              <div class="text-center">
+                <div class="mono text-xs font-black" style="color:#e2e8f0;">TSX</div>
+                <div class="mono text-[8px] font-bold tracking-widest uppercase" style="color:#475569;">STACK</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ───────────────────────────────────────────────────
+           CARD 02 — HSDA Elite
+      ─────────────────────────────────────────────────── -->
+      <div class="theme-card-wrapper fade-up fade-up-d2" data-category="hsda">
+        <div class="theme-card flex flex-col h-full" style="background:#0d1526; border:2px solid #1a2542;">
+
+          <!-- Mini Preview -->
+          <div class="mini-preview" style="background:#050a14;">
+            <!-- Chrome -->
+            <div class="flex items-center gap-2 px-3 py-2" style="background:#080d1a; border-bottom:1px solid #0d1526;">
+              <div class="chrome-dots">
+                <div class="chrome-dot" style="background:#ef4444;"></div>
+                <div class="chrome-dot" style="background:#f97316;"></div>
+                <div class="chrome-dot" style="background:#22c55e;"></div>
+              </div>
+              <div class="flex-1 mx-2 h-3 rounded-sm" style="background:#0d1526; max-width:120px;"></div>
+            </div>
+            <!-- Header with 6 color pills -->
+            <div class="flex items-center justify-between px-3 py-2" style="background:#080d1a; border-bottom:1px solid #111d30;">
+              <div class="flex items-center gap-1.5">
+                <div class="w-4 h-4" style="background:#a855f7;"></div>
+                <div class="w-14 h-2.5" style="background:#a855f7;"></div>
+              </div>
+              <div class="flex gap-1.5">
+                <div class="w-3 h-3 rounded-full" style="background:#00e5ff;"></div>
+                <div class="w-3 h-3 rounded-full" style="background:#ef4444;"></div>
+                <div class="w-3 h-3 rounded-full" style="background:#f97316;"></div>
+                <div class="w-3 h-3 rounded-full" style="background:#22c55e;"></div>
+                <div class="w-3 h-3 rounded-full" style="background:#a855f7;"></div>
+                <div class="w-3 h-3 rounded-full" style="background:#eab308;"></div>
+              </div>
+            </div>
+            <!-- Hero + Terminal log floating -->
+            <div class="flex gap-2 px-3 py-2">
+              <div class="flex-1">
+                <div class="w-full h-2.5 mb-1.5" style="background:#a855f7;"></div>
+                <div class="w-3/4 h-1.5 mb-2" style="background:#1a2542;"></div>
+                <!-- Sound controller mini -->
+                <div class="flex gap-1">
+                  <div class="w-6 h-4" style="background:#1a2542; border:1px solid #a855f7;"></div>
+                  <div class="w-6 h-4" style="background:#1a2542; border:1px solid #475569;"></div>
+                  <div class="w-6 h-4" style="background:#1a2542; border:1px solid #475569;"></div>
+                </div>
+              </div>
+              <!-- Terminal log window -->
+              <div class="w-2/5 rounded-sm" style="background:#080d1a; border:1px solid #a855f7;">
+                <div class="px-1.5 py-0.5" style="background:#1a2542; border-bottom:1px solid #475569;">
+                  <span class="mono" style="font-size:6px; color:#a855f7;">TERMINAL</span>
+                </div>
+                <div class="p-1.5 space-y-1">
+                  <div class="w-full h-1" style="background:#1a2542;"></div>
+                  <div class="w-4/5 h-1" style="background:#1a2542;"></div>
+                  <div class="w-3/5 h-1" style="background:#1a2542;"></div>
+                </div>
+              </div>
+            </div>
+            <!-- Toast notification hint -->
+            <div class="absolute top-16 right-2 px-2 py-1 rounded" style="background:#a855f7; box-shadow:2px 2px 0 #000;">
+              <div class="mono" style="font-size:6px; color:#000; font-weight:800;">TOAST NOTIFICATION</div>
+            </div>
+            <!-- Bottom accent -->
+            <div class="absolute bottom-0 left-0 right-0 h-1" style="background:linear-gradient(90deg,#00e5ff,#ef4444,#f97316,#22c55e,#a855f7,#eab308);"></div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="flex flex-col flex-1 p-5 gap-4">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="mono text-[9px] font-bold tracking-widest uppercase mb-1" style="color:#475569;">THEME 02</div>
+                <h2 class="text-xl font-black tracking-tight" style="color:#e2e8f0;">HSDA Elite</h2>
+                <div class="text-xs font-medium mt-0.5" style="color:#64748b;">Sound Engine + Terminal Logs</div>
+              </div>
+              <div class="mono text-[8px] font-black tracking-widest uppercase px-2 py-1 shadow-flat-sm" style="background:#a855f7; color:#000;">WEB AUDIO</div>
+            </div>
+
+            <p class="text-xs leading-relaxed" style="color:#94a3b8;">
+              HSDA Classic supercharged with Web Audio API sounds, a floating terminal log window, toast notifications, scanline overlay effects, and 6 accent colors.
+            </p>
+
+            <div class="flex items-center gap-2">
+              <span class="mono text-[9px] font-bold tracking-widest uppercase" style="color:#475569;">COLORS:</span>
+              <div class="flex gap-1.5">
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#00e5ff;"></div>
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#ef4444;"></div>
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#f97316;"></div>
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#22c55e;"></div>
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#a855f7;"></div>
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#eab308;"></div>
+              </div>
+              <span class="mono text-[9px] font-bold" style="color:#a855f7;">×6</span>
+            </div>
+
+            <ul class="space-y-1.5">
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#a855f7;">▸</span> Web Audio API Sound System</li>
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#a855f7;">▸</span> Toast Notification Stack</li>
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#a855f7;">▸</span> Floating Terminal Logs Window</li>
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#a855f7;">▸</span> Scanline Overlay + Hex Color Badge</li>
+            </ul>
+
+            <div class="flex-1"></div>
+
+            <div class="flex items-center justify-between pt-3" style="border-top:2px solid #1a2542;">
+              <div class="text-center"><div class="mono text-xs font-black" style="color:#e2e8f0;">6</div><div class="mono text-[8px] font-bold tracking-widest uppercase" style="color:#475569;">SECTIONS</div></div>
+              <div class="text-center"><div class="mono text-xs font-black" style="color:#e2e8f0;">Dark</div><div class="mono text-[8px] font-bold tracking-widest uppercase" style="color:#475569;">MODE</div></div>
+              <div class="text-center"><div class="mono text-xs font-black" style="color:#e2e8f0;">TSX</div><div class="mono text-[8px] font-bold tracking-widest uppercase" style="color:#475569;">STACK</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ───────────────────────────────────────────────────
+           CARD 03 — Premium Clean
+      ─────────────────────────────────────────────────── -->
+      <div class="theme-card-wrapper fade-up fade-up-d3" data-category="professional">
+        <div class="theme-card flex flex-col h-full" style="background:#0d1526; border:2px solid #1a2542;">
+
+          <!-- Mini Preview (light theme) -->
+          <div class="mini-preview" style="background:#f8fafc;">
+            <!-- Chrome -->
+            <div class="flex items-center gap-2 px-3 py-2" style="background:#fff; border-bottom:1px solid #e2e8f0;">
+              <div class="chrome-dots">
+                <div class="chrome-dot" style="background:#ef4444;"></div>
+                <div class="chrome-dot" style="background:#f59e0b;"></div>
+                <div class="chrome-dot" style="background:#22c55e;"></div>
+              </div>
+              <div class="flex-1 mx-2 h-3 rounded" style="background:#f1f5f9; max-width:120px;"></div>
+            </div>
+            <!-- Light header -->
+            <div class="flex items-center justify-between px-3 py-2" style="background:#fff; border-bottom:1px solid #e2e8f0;">
+              <div class="flex items-center gap-1.5">
+                <div class="w-4 h-4 rounded" style="background:#3b82f6;"></div>
+                <div class="w-14 h-2.5 rounded" style="background:#1e293b;"></div>
+              </div>
+              <div class="flex gap-1.5">
+                <div class="w-8 h-2 rounded" style="background:#e2e8f0;"></div>
+                <div class="w-8 h-2 rounded" style="background:#e2e8f0;"></div>
+                <div class="px-2 py-0.5 rounded" style="background:#3b82f6;"><div class="w-8 h-1.5"></div></div>
+              </div>
+            </div>
+            <!-- Hero (light) -->
+            <div class="flex gap-2 px-3 py-2">
+              <div class="flex-1">
+                <div class="w-full h-3 mb-1" style="background:#1e293b; border-radius:2px;"></div>
+                <div class="w-3/4 h-1.5 mb-1 rounded" style="background:#e2e8f0;"></div>
+                <div class="w-2/3 h-1.5 mb-2 rounded" style="background:#e2e8f0;"></div>
+                <div class="w-20 h-5 rounded" style="background:#3b82f6;"></div>
+              </div>
+              <div class="w-1/3 rounded" style="background:#fff; border:2px solid #3b82f6; padding:6px; box-shadow:0 4px 12px rgba(59,130,246,0.15);">
+                <div class="w-full h-1.5 mb-1 rounded" style="background:#e2e8f0;"></div>
+                <div class="font-black" style="font-size:8px; color:#3b82f6;">₹999</div>
+                <div class="w-full mt-1.5 h-4 rounded" style="background:#ef4444;"></div>
+              </div>
+            </div>
+            <!-- Checkout modal hint -->
+            <div class="absolute inset-0 flex items-center justify-center" style="background:rgba(15,23,42,0.4);">
+              <div class="rounded-lg px-4 py-2" style="background:#fff; border:2px solid #3b82f6; box-shadow:0 8px 24px rgba(0,0,0,0.2);">
+                <div class="w-24 h-2 mb-1.5 rounded" style="background:#1e293b;"></div>
+                <div class="w-full h-4 mb-1 rounded" style="background:#f1f5f9;"></div>
+                <div class="w-full h-6 rounded" style="background:#3b82f6;"></div>
+              </div>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 h-1" style="background:linear-gradient(90deg,#3b82f6,#ef4444);"></div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="flex flex-col flex-1 p-5 gap-4">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="mono text-[9px] font-bold tracking-widest uppercase mb-1" style="color:#475569;">THEME 03</div>
+                <h2 class="text-xl font-black tracking-tight" style="color:#e2e8f0;">Premium Clean</h2>
+                <div class="text-xs font-medium mt-0.5" style="color:#64748b;">Professional Component Architecture</div>
+              </div>
+              <div class="mono text-[8px] font-black tracking-widest uppercase px-2 py-1 shadow-flat-sm" style="background:#3b82f6; color:#fff;">CHECKOUT</div>
+            </div>
+
+            <p class="text-xs leading-relaxed" style="color:#94a3b8;">
+              8-component React build with full dark/light mode. Checkout form with field validation, order success screen with reference ID, and polished blue/red branding.
+            </p>
+
+            <div class="flex items-center gap-2">
+              <span class="mono text-[9px] font-bold tracking-widest uppercase" style="color:#475569;">COLORS:</span>
+              <div class="flex gap-1.5">
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#3b82f6;"></div>
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#ef4444;"></div>
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#1e3a8a;"></div>
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#f1f5f9; border:1px solid #cbd5e1;"></div>
+              </div>
+            </div>
+
+            <ul class="space-y-1.5">
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#3b82f6;">▸</span> 8 Separate React Components</li>
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#3b82f6;">▸</span> Full Form Validation (Name / Card / CVV)</li>
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#3b82f6;">▸</span> Order Success Screen + Reference ID</li>
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#3b82f6;">▸</span> Light + Dark Mode Toggle</li>
+            </ul>
+
+            <div class="flex-1"></div>
+
+            <div class="flex items-center justify-between pt-3" style="border-top:2px solid #1a2542;">
+              <div class="text-center"><div class="mono text-xs font-black" style="color:#e2e8f0;">8</div><div class="mono text-[8px] font-bold tracking-widest uppercase" style="color:#475569;">COMPONENTS</div></div>
+              <div class="text-center"><div class="mono text-xs font-black" style="color:#e2e8f0;">L+D</div><div class="mono text-[8px] font-bold tracking-widest uppercase" style="color:#475569;">MODES</div></div>
+              <div class="text-center"><div class="mono text-xs font-black" style="color:#e2e8f0;">TSX</div><div class="mono text-[8px] font-bold tracking-widest uppercase" style="color:#475569;">STACK</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ───────────────────────────────────────────────────
+           CARD 04 — Enterprise Pro
+      ─────────────────────────────────────────────────── -->
+      <div class="theme-card-wrapper fade-up fade-up-d4" data-category="professional">
+        <div class="theme-card flex flex-col h-full" style="background:#0d1526; border:2px solid #1a2542;">
+
+          <!-- Mini Preview -->
+          <div class="mini-preview" style="background:#0f172a;">
+            <!-- Chrome -->
+            <div class="flex items-center gap-2 px-3 py-2" style="background:#1e293b; border-bottom:1px solid #334155;">
+              <div class="chrome-dots">
+                <div class="chrome-dot" style="background:#ef4444;"></div>
+                <div class="chrome-dot" style="background:#f59e0b;"></div>
+                <div class="chrome-dot" style="background:#22c55e;"></div>
+              </div>
+              <!-- Hamburger menu hint -->
+              <div class="ml-auto flex flex-col gap-0.5">
+                <div class="w-4 h-0.5" style="background:#94a3b8;"></div>
+                <div class="w-4 h-0.5" style="background:#94a3b8;"></div>
+                <div class="w-4 h-0.5" style="background:#94a3b8;"></div>
+              </div>
+            </div>
+            <!-- Header -->
+            <div class="flex items-center justify-between px-3 py-2" style="background:#1e293b; border-bottom:1px solid #334155;">
+              <div class="flex items-center gap-1.5">
+                <div class="w-4 h-4 rounded" style="background:#6366f1;"></div>
+                <div class="w-14 h-2 rounded" style="background:#e2e8f0;"></div>
+              </div>
+              <div class="px-2 py-0.5 rounded" style="background:#6366f1;"><div class="mono" style="font-size:6px; color:#fff; font-weight:800;">BUY NOW</div></div>
+            </div>
+            <!-- Hero + Slide drawer hint -->
+            <div class="flex gap-0 h-20 relative">
+              <div class="flex-1 px-3 py-2">
+                <div class="w-3/4 h-2.5 mb-1 rounded" style="background:#e2e8f0;"></div>
+                <div class="w-1/2 h-1.5 mb-2 rounded" style="background:#334155;"></div>
+                <!-- Device selector -->
+                <div class="w-full h-5 rounded" style="background:#1e293b; border:1px solid #334155;"></div>
+              </div>
+              <!-- Slide drawer (right side) -->
+              <div class="w-1/3" style="background:#1e293b; border-left:2px solid #6366f1; padding:4px;">
+                <div class="mono" style="font-size:6px; color:#6366f1; font-weight:800;">CHECKOUT</div>
+                <div class="w-full h-1.5 mt-1 rounded" style="background:#334155;"></div>
+                <div class="w-full h-1.5 mt-0.5 rounded" style="background:#334155;"></div>
+                <!-- Card type icons -->
+                <div class="flex gap-0.5 mt-1">
+                  <div class="px-1 rounded" style="background:#1e3a8a;"><div class="mono" style="font-size:5px; color:#93c5fd; font-weight:700;">VISA</div></div>
+                  <div class="px-1 rounded" style="background:#7c2d12;"><div class="mono" style="font-size:5px; color:#fed7aa; font-weight:700;">MC</div></div>
+                </div>
+                <div class="w-full h-5 rounded mt-1" style="background:#6366f1;"></div>
+              </div>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 h-1" style="background:linear-gradient(90deg,#6366f1,#8b5cf6);"></div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="flex flex-col flex-1 p-5 gap-4">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="mono text-[9px] font-bold tracking-widest uppercase mb-1" style="color:#475569;">THEME 04</div>
+                <h2 class="text-xl font-black tracking-tight" style="color:#e2e8f0;">Enterprise Pro</h2>
+                <div class="text-xs font-medium mt-0.5" style="color:#64748b;">Slide Drawer + Card Detection</div>
+              </div>
+              <div class="mono text-[8px] font-black tracking-widest uppercase px-2 py-1 shadow-flat-sm" style="background:#8b5cf6; color:#fff;">MOST FTR</div>
+            </div>
+
+            <p class="text-xs leading-relaxed" style="color:#94a3b8;">
+              The most feature-complete theme. Slide-out checkout drawer, real-time Visa/MC/Amex detection, animated payment steps, mobile hamburger nav, and localStorage persistence.
+            </p>
+
+            <div class="flex items-center gap-2">
+              <span class="mono text-[9px] font-bold tracking-widest uppercase" style="color:#475569;">COLORS:</span>
+              <div class="flex gap-1.5">
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#6366f1;"></div>
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#8b5cf6;"></div>
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#1e293b;"></div>
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#f8fafc; border:1px solid #cbd5e1;"></div>
+              </div>
+            </div>
+
+            <ul class="space-y-1.5">
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#8b5cf6;">▸</span> Slide-Out Checkout Drawer (Right Panel)</li>
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#8b5cf6;">▸</span> Real-Time Card Brand Detection</li>
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#8b5cf6;">▸</span> Mobile Hamburger Navigation</li>
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#8b5cf6;">▸</span> localStorage Theme Persistence</li>
+            </ul>
+
+            <div class="flex-1"></div>
+
+            <div class="flex items-center justify-between pt-3" style="border-top:2px solid #1a2542;">
+              <div class="text-center"><div class="mono text-xs font-black" style="color:#e2e8f0;">7+</div><div class="mono text-[8px] font-bold tracking-widest uppercase" style="color:#475569;">SECTIONS</div></div>
+              <div class="text-center"><div class="mono text-xs font-black" style="color:#e2e8f0;">L+D</div><div class="mono text-[8px] font-bold tracking-widest uppercase" style="color:#475569;">MODES</div></div>
+              <div class="text-center"><div class="mono text-xs font-black" style="color:#e2e8f0;">TSX</div><div class="mono text-[8px] font-bold tracking-widest uppercase" style="color:#475569;">STACK</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ───────────────────────────────────────────────────
+           CARD 05 — Navy Halonex
+      ─────────────────────────────────────────────────── -->
+      <div class="theme-card-wrapper fade-up fade-up-d5" data-category="modern">
+        <div class="theme-card flex flex-col h-full" style="background:#0d1526; border:2px solid #1a2542;">
+
+          <!-- Mini Preview -->
+          <div class="mini-preview" style="background:#0a0f1e;">
+            <!-- Promo bar -->
+            <div class="flex items-center justify-center gap-2 px-3 py-1" style="background:#1e3a8a; border-bottom:1px solid rgba(249,115,22,0.3);">
+              <div class="w-10 h-2 rounded-full" style="background:#f97316;"></div>
+              <div class="w-32 h-1.5 rounded" style="background:rgba(255,255,255,0.3);"></div>
+            </div>
+            <!-- Chrome -->
+            <div class="flex items-center gap-2 px-3 py-1.5" style="background:#0a0f1e; border-bottom:1px solid #1a2542;">
+              <div class="w-4 h-4" style="background:#1e3a8a; border:1px solid #f97316;"></div>
+              <div class="w-10 h-2 rounded" style="background:#e2e8f0;"></div>
+              <div class="flex-1"></div>
+              <div class="px-2 py-0.5 rounded" style="background:#1d4ed8; border:1px solid #f97316;"><div class="mono" style="font-size:6px; color:#fff; font-weight:800;">BUY</div></div>
+            </div>
+            <!-- Hero: step configurator + orange price card -->
+            <div class="flex gap-2 px-3 py-2">
+              <div class="flex-1">
+                <div class="w-full h-2.5 mb-1" style="background:#e2e8f0; border-radius:1px;"></div>
+                <div class="text-[7px] font-black mb-1.5" style="color:#f97316; font-family:monospace;">INTERACTIVE CYBER PROTECTION CONSOLE</div>
+                <div class="w-full h-5 mb-1 rounded" style="background:#1a2542; border:1px solid #334155;"></div>
+                <div class="flex gap-1">
+                  <div class="flex-1 h-8 rounded" style="background:#1e3a8a; border:2px solid #1d4ed8;"></div>
+                  <div class="flex-1 h-8 rounded" style="background:#0a0f1e; border:2px solid #f97316;"></div>
+                </div>
+              </div>
+              <!-- Scam terminal -->
+              <div class="w-2/5 rounded-sm" style="background:#0f172a; border:1px solid #1d4ed8;">
+                <div class="px-1.5 py-0.5" style="background:#1a2542; border-bottom:1px solid #334155;">
+                  <span class="mono" style="font-size:5px; color:#94a3b8;">Halonex_Scam_Engine.sh</span>
+                </div>
+                <div class="p-1.5 space-y-1">
+                  <div class="w-full h-1 rounded" style="background:#1a2542;"></div>
+                  <div class="w-4/5 h-1 rounded" style="background:#1a2542;"></div>
+                  <div class="w-full h-4 rounded" style="background:#1d4ed8; border:1px solid #f97316;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 h-1" style="background:linear-gradient(90deg,#1d4ed8,#1e3a8a,#f97316);"></div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="flex flex-col flex-1 p-5 gap-4">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="mono text-[9px] font-bold tracking-widest uppercase mb-1" style="color:#475569;">THEME 05</div>
+                <h2 class="text-xl font-black tracking-tight" style="color:#e2e8f0;">Navy Halonex</h2>
+                <div class="text-xs font-medium mt-0.5" style="color:#64748b;">Deep Navy + Vibrant Orange</div>
+              </div>
+              <div class="mono text-[8px] font-black tracking-widest uppercase px-2 py-1 shadow-flat-sm" style="background:#f97316; color:#000;">MOTION</div>
+            </div>
+
+            <p class="text-xs leading-relaxed" style="color:#94a3b8;">
+              High-contrast navy/orange brand with Framer Motion animations. Step-by-step hero configurator, interactive AI scam terminal, and UPI payment support.
+            </p>
+
+            <div class="flex items-center gap-2">
+              <span class="mono text-[9px] font-bold tracking-widest uppercase" style="color:#475569;">COLORS:</span>
+              <div class="flex gap-1.5">
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#1d4ed8;"></div>
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#1e3a8a;"></div>
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#f97316;"></div>
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#0a0f1e; border:1px solid #1a2542;"></div>
+              </div>
+            </div>
+
+            <ul class="space-y-1.5">
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#f97316;">▸</span> Framer Motion (motion/react) Animations</li>
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#f97316;">▸</span> Interactive AI Scam Detector Terminal</li>
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#f97316;">▸</span> Step Hero Configurator (Device + Term)</li>
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#f97316;">▸</span> UPI + Card + Offer Alert Bar</li>
+            </ul>
+
+            <div class="flex-1"></div>
+
+            <div class="flex items-center justify-between pt-3" style="border-top:2px solid #1a2542;">
+              <div class="text-center"><div class="mono text-xs font-black" style="color:#e2e8f0;">7</div><div class="mono text-[8px] font-bold tracking-widest uppercase" style="color:#475569;">SECTIONS</div></div>
+              <div class="text-center"><div class="mono text-xs font-black" style="color:#e2e8f0;">L+D</div><div class="mono text-[8px] font-bold tracking-widest uppercase" style="color:#475569;">MODES</div></div>
+              <div class="text-center"><div class="mono text-xs font-black" style="color:#e2e8f0;">Motion</div><div class="mono text-[8px] font-bold tracking-widest uppercase" style="color:#475569;">STACK</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ───────────────────────────────────────────────────
+           CARD 06 — Modular Red
+      ─────────────────────────────────────────────────── -->
+      <div class="theme-card-wrapper fade-up fade-up-d6" data-category="professional">
+        <div class="theme-card flex flex-col h-full" style="background:#0d1526; border:2px solid #1a2542;">
+
+          <!-- Mini Preview -->
+          <div class="mini-preview" style="background:#0f172a;">
+            <!-- Chrome -->
+            <div class="flex items-center gap-2 px-3 py-2" style="background:#1e293b; border-bottom:1px solid #334155;">
+              <div class="chrome-dots">
+                <div class="chrome-dot" style="background:#ef4444;"></div>
+                <div class="chrome-dot" style="background:#f59e0b;"></div>
+                <div class="chrome-dot" style="background:#22c55e;"></div>
+              </div>
+            </div>
+            <!-- Header with red -->
+            <div class="flex items-center justify-between px-3 py-2" style="background:#1e293b; border-bottom:1px solid #334155;">
+              <div class="flex items-center gap-1.5">
+                <div class="w-4 h-4 rounded" style="background:#ef4444;"></div>
+                <div class="w-14 h-2 rounded" style="background:#e2e8f0;"></div>
+              </div>
+              <div class="px-2 py-0.5 rounded" style="background:#ef4444;"><div class="mono" style="font-size:6px; color:#fff; font-weight:800;">BUY NOW</div></div>
+            </div>
+            <!-- Modular components hint -->
+            <div class="px-3 py-2">
+              <div class="text-[6px] font-bold mb-1" style="color:#94a3b8; font-family:monospace;">COMPONENTS → Header / Hero / Features / Table / Guarantee / FAQ / Footer / CheckoutModal</div>
+              <div class="grid grid-cols-4 gap-1">
+                <div class="h-5 rounded" style="background:#1e293b; border:1px solid #334155;"></div>
+                <div class="h-5 rounded" style="background:#1e293b; border:1px solid #ef4444;"></div>
+                <div class="h-5 rounded" style="background:#1e293b; border:1px solid #334155;"></div>
+                <div class="h-5 rounded" style="background:#1e293b; border:1px solid #334155;"></div>
+              </div>
+            </div>
+            <!-- Pricing cards -->
+            <div class="flex gap-1 px-3">
+              <div class="flex-1 h-10 rounded" style="background:#1e293b; border:1px solid #334155; padding:3px;">
+                <div class="w-full h-1 rounded mb-0.5" style="background:#334155;"></div>
+                <div class="font-black" style="font-size:7px; color:#e2e8f0;">₹999</div>
+                <div class="w-full h-2.5 rounded mt-0.5" style="background:#475569;"></div>
+              </div>
+              <div class="flex-1 h-10 rounded" style="background:#1e293b; border:2px solid #ef4444; padding:3px;">
+                <div class="w-full h-1 rounded mb-0.5" style="background:#334155;"></div>
+                <div class="font-black" style="font-size:7px; color:#ef4444;">₹1,499</div>
+                <div class="w-full h-2.5 rounded mt-0.5" style="background:#ef4444;"></div>
+              </div>
+              <div class="flex-1 h-10 rounded" style="background:#1e293b; border:1px solid #334155; padding:3px;">
+                <div class="w-full h-1 rounded mb-0.5" style="background:#334155;"></div>
+                <div class="font-black" style="font-size:7px; color:#e2e8f0;">₹2,499</div>
+                <div class="w-full h-2.5 rounded mt-0.5" style="background:#475569;"></div>
+              </div>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 h-1" style="background:linear-gradient(90deg,#ef4444,#dc2626);"></div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="flex flex-col flex-1 p-5 gap-4">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="mono text-[9px] font-bold tracking-widest uppercase mb-1" style="color:#475569;">THEME 06</div>
+                <h2 class="text-xl font-black tracking-tight" style="color:#e2e8f0;">Modular Red</h2>
+                <div class="text-xs font-medium mt-0.5" style="color:#64748b;">Clean 8-Module Component System</div>
+              </div>
+              <div class="mono text-[8px] font-black tracking-widest uppercase px-2 py-1 shadow-flat-sm" style="background:#ef4444; color:#fff;">8 PARTS</div>
+            </div>
+
+            <p class="text-xs leading-relaxed" style="color:#94a3b8;">
+              Perfectly modular React build with 8 separate component files. Red-and-slate identity, light/dark mode, and a dedicated CheckoutModal with plan/term configuration.
+            </p>
+
+            <div class="flex items-center gap-2">
+              <span class="mono text-[9px] font-bold tracking-widest uppercase" style="color:#475569;">COLORS:</span>
+              <div class="flex gap-1.5">
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#ef4444;"></div>
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#dc2626;"></div>
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#0f172a;"></div>
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#f8fafc; border:1px solid #cbd5e1;"></div>
+              </div>
+            </div>
+
+            <ul class="space-y-1.5">
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#ef4444;">▸</span> 8 Separate React Component Files</li>
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#ef4444;">▸</span> Dedicated CheckoutModal Component</li>
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#ef4444;">▸</span> Plan Duration Toggle (2yr / 3yr)</li>
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#ef4444;">▸</span> Light + Dark Mode Toggle</li>
+            </ul>
+
+            <div class="flex-1"></div>
+
+            <div class="flex items-center justify-between pt-3" style="border-top:2px solid #1a2542;">
+              <div class="text-center"><div class="mono text-xs font-black" style="color:#e2e8f0;">8</div><div class="mono text-[8px] font-bold tracking-widest uppercase" style="color:#475569;">COMPONENTS</div></div>
+              <div class="text-center"><div class="mono text-xs font-black" style="color:#e2e8f0;">L+D</div><div class="mono text-[8px] font-bold tracking-widest uppercase" style="color:#475569;">MODES</div></div>
+              <div class="text-center"><div class="mono text-xs font-black" style="color:#e2e8f0;">TSX</div><div class="mono text-[8px] font-bold tracking-widest uppercase" style="color:#475569;">STACK</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ───────────────────────────────────────────────────
+           CARD 07 — Teal Tactical
+      ─────────────────────────────────────────────────── -->
+      <div class="theme-card-wrapper fade-up fade-up-d7" data-category="modern">
+        <div class="theme-card flex flex-col h-full" style="background:#0d1526; border:2px solid #1a2542;">
+
+          <!-- Mini Preview -->
+          <div class="mini-preview" style="background:#060c16;">
+            <!-- Chrome -->
+            <div class="flex items-center gap-2 px-3 py-2" style="background:#09111e; border-bottom:1px solid #1a2542;">
+              <div class="chrome-dots">
+                <div class="chrome-dot" style="background:#ef4444;"></div>
+                <div class="chrome-dot" style="background:#f59e0b;"></div>
+                <div class="chrome-dot" style="background:#22c55e;"></div>
+              </div>
+              <!-- Status indicator -->
+              <div class="ml-auto flex items-center gap-1 px-2 py-0.5 rounded-full" style="background:rgba(13,148,136,0.1); border:1px solid rgba(13,148,136,0.3);">
+                <div class="w-1.5 h-1.5 rounded-full" style="background:#0d9488;"></div>
+                <span class="mono" style="font-size:5px; color:#0d9488; font-weight:700;">SERVER SECURED</span>
+              </div>
+            </div>
+            <!-- Header (dark with teal) -->
+            <div class="flex items-center justify-between px-3 py-2" style="background:#09111e; border-bottom:1px solid #1a2542;">
+              <div class="flex items-center gap-1.5">
+                <div class="w-4 h-4 rounded" style="background:#f97316;"></div>
+                <div class="w-12 h-2 rounded" style="background:#e2e8f0;"></div>
+              </div>
+              <div class="px-2 py-0.5 rounded" style="background:#f97316;"><div class="mono" style="font-size:6px; color:#fff; font-weight:800;">BUY NOW</div></div>
+            </div>
+            <!-- Hero + hoverboard mockup -->
+            <div class="flex gap-2 px-3 py-2">
+              <div class="flex-1 space-y-1">
+                <div class="w-full h-2 rounded" style="background:#334155;"></div>
+                <div class="w-3/4 h-1.5 rounded" style="background:#1e293b;"></div>
+                <!-- Experts row -->
+                <div class="flex gap-0.5 mt-1">
+                  <div class="w-6 h-6 rounded-full" style="background:#334155; border:1px solid #f97316;"></div>
+                  <div class="w-6 h-6 rounded-full" style="background:#334155; border:1px solid #475569;"></div>
+                  <div class="w-6 h-6 rounded-full" style="background:#334155; border:1px solid #475569;"></div>
+                  <div class="w-6 h-6 rounded-full" style="background:#334155; border:1px solid #475569;"></div>
+                  <div class="ml-1 flex-1 space-y-0.5 py-1">
+                    <div class="w-full h-1 rounded" style="background:#1e293b;"></div>
+                    <div class="w-3/4 h-1 rounded" style="background:#1e293b;"></div>
+                  </div>
+                </div>
+              </div>
+              <!-- 3D box mockup -->
+              <div class="w-2/5 rounded" style="background:#0a1526; border:3px solid #f97316; padding:3px;">
+                <div class="w-full h-full rounded" style="background:linear-gradient(135deg,#1a2542,#0a1526);"></div>
+              </div>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 h-1" style="background:linear-gradient(90deg,#0d9488,#f97316);"></div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="flex flex-col flex-1 p-5 gap-4">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="mono text-[9px] font-bold tracking-widest uppercase mb-1" style="color:#475569;">THEME 07</div>
+                <h2 class="text-xl font-black tracking-tight" style="color:#e2e8f0;">Teal Tactical</h2>
+                <div class="text-xs font-medium mt-0.5" style="color:#64748b;">Adaptive Dual-Brand + Expert Profiles</div>
+              </div>
+              <div class="mono text-[8px] font-black tracking-widest uppercase px-2 py-1 shadow-flat-sm" style="background:#0d9488; color:#fff;">EXPERTS</div>
+            </div>
+
+            <p class="text-xs leading-relaxed" style="color:#94a3b8;">
+              Adaptive branding — teal in light mode, orange in dark. Only theme with a Security Experts section, promo code validation (SECURE20), and 3D hoverboard mockup image.
+            </p>
+
+            <div class="flex items-center gap-2">
+              <span class="mono text-[9px] font-bold tracking-widest uppercase" style="color:#475569;">COLORS:</span>
+              <div class="flex gap-1.5">
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#0d9488;"></div>
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#f97316;"></div>
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#060c16;"></div>
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#fafbfd; border:1px solid #cbd5e1;"></div>
+              </div>
+              <span class="mono text-[9px] font-bold" style="color:#0d9488;">DUAL</span>
+            </div>
+
+            <ul class="space-y-1.5">
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#0d9488;">▸</span> Security Expert Profiles (4 Experts)</li>
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#0d9488;">▸</span> Adaptive Brand: Teal (Light) / Orange (Dark)</li>
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#0d9488;">▸</span> Promo Code Validation (SECURE20)</li>
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#0d9488;">▸</span> 3D Hoverboard Mockup + Card Detection</li>
+            </ul>
+
+            <div class="flex-1"></div>
+
+            <div class="flex items-center justify-between pt-3" style="border-top:2px solid #1a2542;">
+              <div class="text-center"><div class="mono text-xs font-black" style="color:#e2e8f0;">9</div><div class="mono text-[8px] font-bold tracking-widest uppercase" style="color:#475569;">SECTIONS</div></div>
+              <div class="text-center"><div class="mono text-xs font-black" style="color:#e2e8f0;">L+D</div><div class="mono text-[8px] font-bold tracking-widest uppercase" style="color:#475569;">MODES</div></div>
+              <div class="text-center"><div class="mono text-xs font-black" style="color:#e2e8f0;">TSX</div><div class="mono text-[8px] font-bold tracking-widest uppercase" style="color:#475569;">STACK</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ───────────────────────────────────────────────────
+           CARD 08 — 3D Cyber Dashboard
+      ─────────────────────────────────────────────────── -->
+      <div class="theme-card-wrapper fade-up fade-up-d8" data-category="modern">
+        <div class="theme-card flex flex-col h-full" style="background:#0d1526; border:2px solid #f97316;">
+
+          <!-- Featured badge -->
+          <div class="py-1.5 text-center mono text-[9px] font-black tracking-widest uppercase" style="background:#f97316; color:#000;">
+            ★ MOST ADVANCED THEME ★
+          </div>
+
+          <!-- Mini Preview -->
+          <div class="mini-preview" style="background:#050a14;">
+            <!-- Chrome -->
+            <div class="flex items-center gap-2 px-3 py-1.5" style="background:#0c1526; border-bottom:1px solid #1a2542;">
+              <div class="w-10 h-2.5 rounded-full" style="background:linear-gradient(90deg,#f97316,#ea580c);"></div>
+              <span class="mono" style="font-size:6px; color:#f97316; font-weight:700; margin-left:4px;">ZMTX-AI-ENGINE_V4.8</span>
+              <div class="ml-auto px-1.5 py-0.5 rounded" style="background:rgba(249,115,22,0.1); border:1px solid rgba(249,115,22,0.3);">
+                <span class="mono" style="font-size:5px; color:#f97316; font-weight:700;">SECURE AGENT ONLINE</span>
+              </div>
+            </div>
+            <!-- Dashboard layout -->
+            <div class="flex gap-2 px-3 py-2">
+              <!-- Radar -->
+              <div class="flex items-center justify-center" style="width:60px;">
+                <div class="relative flex items-center justify-center" style="width:52px; height:52px;">
+                  <!-- Outer ring -->
+                  <div class="absolute inset-0 rounded-full" style="border:1px dashed rgba(249,115,22,0.4); animation: radar-spin 8s linear infinite;"></div>
+                  <!-- Middle ring -->
+                  <div class="absolute inset-2 rounded-full" style="border:1px solid rgba(249,115,22,0.2); animation: radar-spin 12s linear infinite reverse;"></div>
+                  <!-- Core shield -->
+                  <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background:linear-gradient(135deg,#0c1526,#1a2542); border:1.5px solid #f97316;">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="3">
+                      <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7z"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <!-- Telemetry stats -->
+              <div class="flex-1 space-y-1.5">
+                <div class="px-2 py-1 rounded" style="background:#0c1526; border:1px solid #1a2542;">
+                  <div class="mono" style="font-size:5px; color:#475569;">SCANNED ASSETS</div>
+                  <div class="mono font-black" style="font-size:9px; color:#e2e8f0;">128,450</div>
+                </div>
+                <div class="flex gap-1">
+                  <div class="flex-1 px-1.5 py-1 rounded" style="background:#0c1526; border:1px solid #1a2542;">
+                    <div class="mono" style="font-size:5px; color:#475569;">BLOCKED</div>
+                    <div class="mono font-black" style="font-size:8px; color:#22c55e;">247</div>
+                  </div>
+                  <div class="flex-1 px-1.5 py-1 rounded" style="background:#0c1526; border:1px solid #1a2542;">
+                    <div class="mono" style="font-size:5px; color:#475569;">CPU</div>
+                    <div class="mono font-black" style="font-size:8px; color:#f97316;">1.2%</div>
+                  </div>
+                </div>
+                <!-- Scam shield status -->
+                <div class="flex items-center justify-between px-2 py-1 rounded" style="background:#0c1526; border:1px solid #1a2542;">
+                  <div class="flex items-center gap-1">
+                    <div class="w-1.5 h-1.5 rounded-full" style="background:#22c55e;"></div>
+                    <span class="mono" style="font-size:5px; color:#94a3b8;">AI SCAM SHIELD:</span>
+                  </div>
+                  <span class="mono font-bold" style="font-size:5px; color:#22c55e;">SECURED</span>
+                </div>
+              </div>
+            </div>
+            <!-- Live log strip -->
+            <div class="mx-3 px-2 py-1.5 rounded" style="background:#0c1526; border:1px solid #1a2542;">
+              <div class="mono" style="font-size:5px; color:#f97316; font-weight:700;">▶ Live Threat Intercept Logs</div>
+              <div class="mono mt-0.5 space-y-0.5" style="font-size:5px; color:#64748b;">
+                <div>> Blocked deepfake video call request (ID: #4802)</div>
+                <div>> Flagged phishing SMS link: 'halonex-rewards.com'</div>
+              </div>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 h-1" style="background:linear-gradient(90deg,#f97316,#ea580c,#f97316);"></div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="flex flex-col flex-1 p-5 gap-4">
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="mono text-[9px] font-bold tracking-widest uppercase mb-1" style="color:#f97316;">THEME 08 — FEATURED</div>
+                <h2 class="text-xl font-black tracking-tight" style="color:#e2e8f0;">3D Cyber Dashboard</h2>
+                <div class="text-xs font-medium mt-0.5" style="color:#64748b;">Live Simulation + Framer Motion</div>
+              </div>
+              <div class="mono text-[8px] font-black tracking-widest uppercase px-2 py-1 shadow-flat-sm" style="background:#f97316; color:#000;">LIVE</div>
+            </div>
+
+            <p class="text-xs leading-relaxed" style="color:#94a3b8;">
+              The most advanced theme. Auto-updating radar, threat counters that refresh every 3s, rotating scam logs, Framer Motion physics, and clean data.ts/types.ts/CheckoutModal separation.
+            </p>
+
+            <div class="flex items-center gap-2">
+              <span class="mono text-[9px] font-bold tracking-widest uppercase" style="color:#475569;">COLORS:</span>
+              <div class="flex gap-1.5">
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#f97316;"></div>
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#ea580c;"></div>
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#0c1526;"></div>
+                <div class="w-4 h-4 shadow-flat-sm" style="background:#fafbfe; border:1px solid #cbd5e1;"></div>
+              </div>
+            </div>
+
+            <ul class="space-y-1.5">
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#f97316;">▸</span> Live Radar Animation (Spinning Blades)</li>
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#f97316;">▸</span> Auto-Updating Counters (every 3 seconds)</li>
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#f97316;">▸</span> Rotating Scam Intercept Feed Logs</li>
+              <li class="flex items-center gap-2 text-xs" style="color:#94a3b8;"><span style="color:#f97316;">▸</span> Separate data.ts / types.ts / CheckoutModal</li>
+            </ul>
+
+            <div class="flex-1"></div>
+
+            <div class="flex items-center justify-between pt-3" style="border-top:2px solid rgba(249,115,22,0.3);">
+              <div class="text-center"><div class="mono text-xs font-black" style="color:#e2e8f0;">7</div><div class="mono text-[8px] font-bold tracking-widest uppercase" style="color:#475569;">SECTIONS</div></div>
+              <div class="text-center"><div class="mono text-xs font-black" style="color:#e2e8f0;">L+D</div><div class="mono text-[8px] font-bold tracking-widest uppercase" style="color:#475569;">MODES</div></div>
+              <div class="text-center"><div class="mono text-xs font-black" style="color:#e2e8f0;">Motion</div><div class="mono text-[8px] font-bold tracking-widest uppercase" style="color:#475569;">STACK</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+    </div><!-- /themes-grid -->
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       COMPARISON TABLE
+  ═══════════════════════════════════════════════════════ -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <div style="border:2px solid #1a2542; box-shadow:6px 6px 0 0 #000;">
+
+      <!-- Table header -->
+      <div class="px-6 py-4 flex items-center justify-between" style="background:#0d1526; border-bottom:2px solid #1a2542;">
+        <div>
+          <div class="mono text-[9px] font-bold tracking-widest uppercase mb-0.5" style="color:#475569;">FEATURE MATRIX</div>
+          <h3 class="text-base font-black tracking-tight" style="color:#e2e8f0;">All 8 Themes — Quick Comparison</h3>
+        </div>
+        <div class="mono text-[10px] font-bold tracking-widest uppercase px-3 py-1.5" style="background:#050a14; border:2px solid #1a2542; color:#00e5ff;">FULL SPEC</div>
+      </div>
+
+      <!-- Table -->
+      <div class="overflow-x-auto">
+        <table style="width:100%; border-collapse:collapse; font-size:12px;">
+          <thead>
+            <tr style="background:#080d1a; border-bottom:2px solid #1a2542;">
+              <th class="mono text-left px-4 py-3 font-bold tracking-widest uppercase text-xs" style="color:#475569; width:22%;">FEATURE</th>
+              <th class="mono text-center px-2 py-3 font-bold tracking-widest text-[10px] uppercase" style="color:#00e5ff;">T01<br><span style="color:#475569; font-size:8px;">HSDA Classic</span></th>
+              <th class="mono text-center px-2 py-3 font-bold tracking-widest text-[10px] uppercase" style="color:#a855f7;">T02<br><span style="color:#475569; font-size:8px;">HSDA Elite</span></th>
+              <th class="mono text-center px-2 py-3 font-bold tracking-widest text-[10px] uppercase" style="color:#3b82f6;">T03<br><span style="color:#475569; font-size:8px;">Prem. Clean</span></th>
+              <th class="mono text-center px-2 py-3 font-bold tracking-widest text-[10px] uppercase" style="color:#8b5cf6;">T04<br><span style="color:#475569; font-size:8px;">Entpr. Pro</span></th>
+              <th class="mono text-center px-2 py-3 font-bold tracking-widest text-[10px] uppercase" style="color:#f97316;">T05<br><span style="color:#475569; font-size:8px;">Navy</span></th>
+              <th class="mono text-center px-2 py-3 font-bold tracking-widest text-[10px] uppercase" style="color:#ef4444;">T06<br><span style="color:#475569; font-size:8px;">Modular Red</span></th>
+              <th class="mono text-center px-2 py-3 font-bold tracking-widest text-[10px] uppercase" style="color:#0d9488;">T07<br><span style="color:#475569; font-size:8px;">Teal Tctcl</span></th>
+              <th class="mono text-center px-2 py-3 font-bold tracking-widest text-[10px] uppercase" style="color:#f97316;">T08<br><span style="color:#475569; font-size:8px;">3D Cyber</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Row helper function via JS -->
+            <tr id="trow-colors" style="border-bottom:1px solid #1a2542;">
+              <td class="px-4 py-2.5 font-semibold" style="color:#94a3b8;">Accent Colors</td>
+              <td class="px-2 py-2.5 text-center mono font-black text-xs" style="color:#00e5ff;">4</td>
+              <td class="px-2 py-2.5 text-center mono font-black text-xs" style="color:#a855f7;">6</td>
+              <td class="px-2 py-2.5 text-center mono font-black text-xs" style="color:#3b82f6;">2</td>
+              <td class="px-2 py-2.5 text-center mono font-black text-xs" style="color:#8b5cf6;">2</td>
+              <td class="px-2 py-2.5 text-center mono font-black text-xs" style="color:#f97316;">2</td>
+              <td class="px-2 py-2.5 text-center mono font-black text-xs" style="color:#ef4444;">2</td>
+              <td class="px-2 py-2.5 text-center mono font-black text-xs" style="color:#0d9488;">2*</td>
+              <td class="px-2 py-2.5 text-center mono font-black text-xs" style="color:#f97316;">1</td>
+            </tr>
+            <tr style="border-bottom:1px solid #1a2542; background:#080d1a;">
+              <td class="px-4 py-2.5 font-semibold" style="color:#94a3b8;">Light + Dark</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#22c55e; font-size:16px;">✓</td>
+              <td class="px-2 py-2.5 text-center" style="color:#22c55e; font-size:16px;">✓</td>
+              <td class="px-2 py-2.5 text-center" style="color:#22c55e; font-size:16px;">✓</td>
+              <td class="px-2 py-2.5 text-center" style="color:#22c55e; font-size:16px;">✓</td>
+              <td class="px-2 py-2.5 text-center" style="color:#22c55e; font-size:16px;">✓</td>
+              <td class="px-2 py-2.5 text-center" style="color:#22c55e; font-size:16px;">✓</td>
+            </tr>
+            <tr style="border-bottom:1px solid #1a2542;">
+              <td class="px-4 py-2.5 font-semibold" style="color:#94a3b8;">Checkout Modal</td>
+              <td class="px-2 py-2.5 text-center" style="color:#22c55e; font-size:16px;">✓</td>
+              <td class="px-2 py-2.5 text-center" style="color:#22c55e; font-size:16px;">✓</td>
+              <td class="px-2 py-2.5 text-center" style="color:#22c55e; font-size:16px;">✓</td>
+              <td class="px-2 py-2.5 text-center" style="color:#22c55e; font-size:16px;">✓</td>
+              <td class="px-2 py-2.5 text-center" style="color:#22c55e; font-size:16px;">✓</td>
+              <td class="px-2 py-2.5 text-center" style="color:#22c55e; font-size:16px;">✓</td>
+              <td class="px-2 py-2.5 text-center" style="color:#22c55e; font-size:16px;">✓</td>
+              <td class="px-2 py-2.5 text-center" style="color:#22c55e; font-size:16px;">✓</td>
+            </tr>
+            <tr style="border-bottom:1px solid #1a2542; background:#080d1a;">
+              <td class="px-4 py-2.5 font-semibold" style="color:#94a3b8;">Framer Motion</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#22c55e; font-size:16px;">✓</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#22c55e; font-size:16px;">✓</td>
+            </tr>
+            <tr style="border-bottom:1px solid #1a2542;">
+              <td class="px-4 py-2.5 font-semibold" style="color:#94a3b8;">Sound System</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#22c55e; font-size:16px;">✓</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+            </tr>
+            <tr style="border-bottom:1px solid #1a2542; background:#080d1a;">
+              <td class="px-4 py-2.5 font-semibold" style="color:#94a3b8;">Scam Simulator</td>
+              <td class="px-2 py-2.5 text-center" style="color:#22c55e; font-size:16px;">✓</td>
+              <td class="px-2 py-2.5 text-center" style="color:#22c55e; font-size:16px;">✓</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#22c55e; font-size:16px;">✓</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#22c55e; font-size:16px;">✓</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+            </tr>
+            <tr style="border-bottom:1px solid #1a2542;">
+              <td class="px-4 py-2.5 font-semibold" style="color:#94a3b8;">Expert Profiles</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#22c55e; font-size:16px;">✓</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+            </tr>
+            <tr style="border-bottom:1px solid #1a2542; background:#080d1a;">
+              <td class="px-4 py-2.5 font-semibold" style="color:#94a3b8;">Live Dashboard</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#22c55e; font-size:16px;">✓</td>
+            </tr>
+            <tr style="border-bottom:1px solid #1a2542;">
+              <td class="px-4 py-2.5 font-semibold" style="color:#94a3b8;">HSDA Style</td>
+              <td class="px-2 py-2.5 text-center" style="color:#22c55e; font-size:16px;">✓</td>
+              <td class="px-2 py-2.5 text-center" style="color:#22c55e; font-size:16px;">✓</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+              <td class="px-2 py-2.5 text-center" style="color:#475569; font-size:16px;">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════════════ -->
+  <footer id="footer" style="background:#080d1a; border-top:2px solid #1a2542;" class="py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Top row -->
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8" style="border-bottom:2px solid #1a2542;">
+        <div class="flex items-center gap-4">
+          <div style="background:#0d1526; border:2px solid #00e5ff; box-shadow:4px 4px 0 0 #000;" class="w-12 h-12 flex items-center justify-center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2.5" stroke-linecap="square">
+              <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-xl font-black tracking-tight" style="color:#e2e8f0;">ZMatrix Theme Collection</div>
+            <div class="mono text-xs font-bold tracking-widest uppercase mt-0.5" style="color:#475569;">BY HALONEX LABS</div>
+          </div>
+        </div>
+
+        <!-- Style categories summary -->
+        <div class="flex flex-wrap gap-4">
+          <div style="background:#0d1526; border:2px solid #00e5ff; box-shadow:4px 4px 0 0 #000;" class="px-4 py-2">
+            <div class="mono text-[9px] font-bold tracking-widest uppercase" style="color:#475569;">STYLE A</div>
+            <div class="text-sm font-black" style="color:#00e5ff;">HSDA Dark</div>
+            <div class="mono text-[9px]" style="color:#64748b;">Themes 01 – 02</div>
+          </div>
+          <div style="background:#0d1526; border:2px solid #3b82f6; box-shadow:4px 4px 0 0 #000;" class="px-4 py-2">
+            <div class="mono text-[9px] font-bold tracking-widest uppercase" style="color:#475569;">STYLE B</div>
+            <div class="text-sm font-black" style="color:#3b82f6;">Professional</div>
+            <div class="mono text-[9px]" style="color:#64748b;">Themes 03 – 06</div>
+          </div>
+          <div style="background:#0d1526; border:2px solid #f97316; box-shadow:4px 4px 0 0 #000;" class="px-4 py-2">
+            <div class="mono text-[9px] font-bold tracking-widest uppercase" style="color:#475569;">STYLE C</div>
+            <div class="text-sm font-black" style="color:#f97316;">Modern Dash</div>
+            <div class="mono text-[9px]" style="color:#64748b;">Themes 05, 07 – 08</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom row -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="mono text-xs" style="color:#475569;">© 2026 Halonex Labs Inc. — All ZMatrix theme builds are React + Tailwind CSS (Vite) projects.</p>
+        <div class="flex items-center gap-2">
+          <span class="dot-pulse w-2 h-2 rounded-full" style="background:#00e5ff;"></span>
+          <span class="mono text-xs font-bold tracking-widest uppercase" style="color:#00e5ff;">HALONEX DIGITAL DESIGN SYSTEM v1.0</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       FILTER LOGIC
+  ═══════════════════════════════════════════════════════ -->
+  <script>
+    function filterThemes(category) {
+      // Update button states
+      const buttons = {
+        'all':          document.getElementById('btn-all'),
+        'hsda':         document.getElementById('btn-hsda'),
+        'professional': document.getElementById('btn-professional'),
+        'modern':       document.getElementById('btn-modern'),
+      };
+      Object.values(buttons).forEach(b => b.classList.remove('active'));
+      buttons[category].classList.add('active');
+
+      // Show/hide cards
+      const cards = document.querySelectorAll('.theme-card-wrapper');
+      cards.forEach(card => {
+        const cat = card.dataset.category;
+        const show = category === 'all' || cat === category;
+        card.classList.toggle('hidden-card', !show);
+      });
+    }
+  </script>
+</body>
+</html>
